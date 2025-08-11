@@ -5,7 +5,7 @@ platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
-plotit = "mkdir -i plots && python -s plotit.py"
+plotit = "mkdir -p plots && python -s plotit.py"
 
 [dependencies]
 pandas = ">=2.3.1,<3"
