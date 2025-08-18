@@ -13,6 +13,17 @@ code_to_localite = {
     'ESP099': 'VdR'
 }
 
+code_to_color = {
+    'F11018': 'b',
+    'F11023': 'g',
+    'F66014': 'r',
+    'F66027': 'c',
+    'F34065': 'm',
+    'F20043': 'y',
+    'F20089': 'k',
+    'ESP099': 'orange'
+}
+
 # accumulate DataFrames by population
 for comparaison in os.listdir("./stats"):
     population_dfs = {}
@@ -49,7 +60,7 @@ for comparaison in os.listdir("./stats"):
         if not without0.empty:
             mode = without0.loc[without0['n_pos'].idxmax()]['depth']
             pop_modes[population] = mode
-            plt.plot(df['depth'], df['n_pos'], label=code_to_localite[population])
+            plt.plot(df['depth'], df['n_pos'], label=code_to_localite[population], color=code_to_color[population])
 
 
     if not pop_modes:
